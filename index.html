@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronal Delgado Carranza · Desarrollador Full-Stack</title>
+<meta name="description" content="Ronal Dino Delgado Carranza, desarrollador full-stack con más de 3 años de experiencia construyendo productos web de punta a punta. Perú.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b73'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3ERD%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fafaf9;
+  --text: #16181b;
+  --muted: #4f565d;
+  --border: #dcdfe2;
+  --accent: #0f6b73;
+  --on-accent: #ffffff;
+  --chip: #e6f1f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1315;
+    --text: #e9edef;
+    --muted: #a3adb3;
+    --border: #2b3338;
+    --accent: #5cc8d1;
+    --on-accent: #0b1417;
+    --chip: #1b2a2d;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--accent); color: var(--on-accent);
+  padding: .6rem 1rem; border-radius: 6px; z-index: 10; text-decoration: none; font-weight: 600;
+}
+.skip:focus { top: 1rem; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 1.25rem; }
+.topnav { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+.topnav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: .75rem 0; }
+.topnav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .95rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+header.hero { padding: 3.5rem 1.25rem 3rem; display: flex; gap: 1.75rem; align-items: center; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; margin: 0 0 .35rem; }
+.role { font-size: 1.2rem; font-weight: 600; color: var(--accent); margin: 0; }
+.meta { color: var(--muted); margin: .25rem 0 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-block; padding: .65rem 1.25rem; border-radius: 8px;
+  font-weight: 600; text-decoration: none; border: 2px solid var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:hover { filter: brightness(1.1); }
+section { padding: 2.5rem 0; border-top: 1px solid var(--border); scroll-margin-top: 3.5rem; }
+h2 { font-size: 1.5rem; margin: 0 0 1.25rem; }
+h3 { font-size: 1.1rem; margin: 0; }
+p { margin: 0 0 1rem; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--border); }
+.timeline > li { position: relative; padding-bottom: 2rem; }
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline > li::before {
+  content: ""; position: absolute; left: calc(-1.5rem - 8px); top: .45rem;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg); box-sizing: content-box;
+}
+.company { font-weight: 600; color: var(--accent); margin: .1rem 0 0; }
+.period { color: var(--muted); font-size: .95rem; margin: 0 0 .5rem; }
+.timeline ul { margin: 0; padding-left: 1.2rem; }
+.timeline ul li { margin-bottom: .4rem; }
+.group { margin-bottom: 1.25rem; }
+.group h3 { font-size: .95rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.chips li { background: var(--chip); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: .25rem .8rem; font-size: .92rem; }
+.langs { margin-top: 1.5rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+footer { border-top: 1px solid var(--border); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 560px) {
+  header.hero { flex-direction: column; align-items: flex-start; padding-top: 2.25rem; gap: 1.25rem; }
+}
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #333; --border: #bbb; --accent: #0f6b73; --chip: #fff; }
+  .topnav, .skip, .actions { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.5; }
+  header.hero { padding-top: 0; padding-bottom: 1rem; }
+  section { padding: 1rem 0; }
+  .timeline > li { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<!-- Reemplazar el correo de la sección Contacto por el real. -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<nav class="topnav" aria-label="Principal">
+  <div class="wrap">
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="wrap hero">
+  <div>
+    <h1>Ronal Dino Delgado Carranza</h1>
+    <p class="role">Desarrollador Full-Stack</p>
+    <p class="meta">Perú · +3 años de experiencia</p>
+    <div class="actions">
+      <a class="btn primary" href="#experiencia">Ver experiencia</a>
+      <a class="btn ghost" href="#contacto">Contactar</a>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="wrap">
+  <section id="sobre-mi" aria-labelledby="t-sobre">
+    <h2 id="t-sobre">Sobre mí</h2>
+    <p>Desarrollador full-stack con más de 3 años construyendo productos web en startups y proyectos en etapa temprana. Trabaja de punta a punta: desde la interfaz hasta la API, la base de datos y el despliegue.</p>
+    <p>Le gusta entregar rápido sin descuidar la calidad: código legible, pruebas en lo crítico y despliegues automatizados. Cómodo en equipos pequeños donde hay que entender el negocio y tomar decisiones técnicas con criterio.</p>
+  </section>
+
+  <section id="experiencia" aria-labelledby="t-exp">
+    <h2 id="t-exp">Experiencia</h2>
+    <ol class="timeline">
+      <li>
+        <h3>Desarrollador Full-Stack</h3>
+        <p class="company">Ruraq Software · Plataforma SaaS de gestión para pymes</p>
+        <p class="period">2025 – actualidad</p>
+        <ul>
+          <li>Desarrollé módulos de facturación y reportes con React, TypeScript y Node.js, usados a diario por clientes en producción.</li>
+          <li>Diseñé APIs REST con autenticación JWT y control de acceso por roles.</li>
+          <li>Reduje en alrededor de un 40 % el tiempo de carga del panel principal con paginación del lado del servidor e índices en PostgreSQL.</li>
+          <li>Configuré integración continua con GitHub Actions: lint, pruebas y despliegue automático a entornos de prueba.</li>
+          <li>Acompañé a desarrolladores junior con revisiones de código y documentación técnica.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Desarrollador Backend</h3>
+        <p class="company">Pukyu Pagos · Fintech de cobros digitales</p>
+        <p class="period">2024 – 2025</p>
+        <ul>
+          <li>Integré pasarelas de pago y webhooks con reintentos e idempotencia para evitar cobros duplicados.</li>
+          <li>Construí procesos en segundo plano para importar archivos Excel y CSV con validación fila por fila.</li>
+          <li>Escribí pruebas unitarias y de integración con pytest para los flujos críticos del negocio.</li>
+          <li>Empaqueté servicios en contenedores Docker y los desplegué en AWS (EC2, S3 y RDS).</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Desarrollador Frontend</h3>
+        <p class="company">Lumbre Digital · Estudio de producto digital</p>
+        <p class="period">2023 – 2024</p>
+        <ul>
+          <li>Convertí diseños de Figma en interfaces responsivas y accesibles con React y Tailwind CSS.</li>
+          <li>Implementé formularios con validación y mensajes de error claros para el usuario.</li>
+          <li>Mejoré el SEO técnico y el rendimiento de páginas de aterrizaje (Core Web Vitals).</li>
+          <li>Trabajé con metodología Scrum en equipos de 3 a 6 personas.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="habilidades" aria-labelledby="t-hab">
+    <h2 id="t-hab">Habilidades</h2>
+    <div class="group"><h3>Frontend</h3>
+      <ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li></ul></div>
+    <div class="group"><h3>Backend</h3>
+      <ul class="chips"><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>APIs REST</li></ul></div>
+    <div class="group"><h3>Datos</h3>
+      <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Redis</li></ul></div>
+    <div class="group"><h3>DevOps</h3>
+      <ul class="chips"><li>Docker</li><li>AWS</li><li>GitHub Actions</li><li>Linux</li><li>Git</li></ul></div>
+    <div class="group"><h3>Forma de trabajo</h3>
+      <ul class="chips"><li>Scrum</li><li>Revisión de código</li><li>Pruebas automatizadas</li><li>Documentación técnica</li></ul></div>
+    <div class="group langs"><h3>Idiomas</h3>
+      <ul class="chips"><li>Español (nativo)</li><li>Inglés (intermedio, lectura técnica)</li></ul></div>
+  </section>
+
+  <section id="contacto" aria-labelledby="t-con">
+    <h2 id="t-con">Contacto</h2>
+    <p>¿Tienes un proyecto o una vacante? Escríbeme.</p>
+    <ul class="contact-links">
+      <li><a class="btn primary" href="mailto:ronal.delgado@example.com">Correo</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Ronal Dino Delgado Carranza</div>
+</footer>
+</body>
+</html>
